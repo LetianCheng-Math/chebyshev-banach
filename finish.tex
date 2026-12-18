@@ -1,0 +1,97 @@
+\section{From an interior maximum to the sphere}\label{end}
+\begin{lemma}\label{extend}
+If $\|u\|<1$, there is an $e\ne0$ and $T>0$ with $u+Te\in S$ such that
+\[
+ F(u+he)=F(u)\quad(0\le h\le T),\qquad
+ F(u+he)-F(u)=O(h^2)\quad(h\to0\text{ from either side}).
+\]
+\end{lemma}
+\begin{proof}
+Let $m$ be the first index with $r_m(u)=0$. This index exists since
+$\rho_j\to1$ and $K_j(q)$ contains $\rho_j B$ for all $q>0$.
+Put $q=r_{m-1}(u)>0$ and $e=e_m(q)$. For $v=u+h e\in B$ we have
+$r_i(v)=r_i(u)$ for $i<m$. Indeed, the assertion starts with $r_0$.
+At step $i<m$ the input parameter is unchanged and $r_i(u)\ge q$,
+so the last part of Lemma~\ref{retest} applies with $s=q$.
+
+The intersection of the positive ray with $B$ is a segment $[u,u+Te]$
+with $T>0$ and right endpoint on $S$. On this segment $v$ stays in $K_m(q)$,
+hence $r_i(v)=0$ for every $i\ge m$. On either side of $u$ we have
+\begin{equation}\label{quad}
+       0\le r_i(v)\le r_m(v)\le h^2\|e\|^2\quad(i\ge m).
+\end{equation}
+In \eqref{F}, $Q$ is unchanged since $e\in Y$, and all terms with $i<m$
+are unchanged by biorthogonality. The term $L_m(q,v)$ is constant since
+each active linear functional in it kills $e$ by Lemma~\ref{kernel}.
+For $i>m$, $L_i(0,v)=L_i(0,u)$, and changing the first argument from
+zero to $r_{i-1}(v)$ costs at most $2r_{i-1}(v)$. The remaining terms
+with $i\ge m$ contain factors $r_i(v)$ or $r_i(v)^2$. Thus the entire
+change is zero on the positive segment and bounded in absolute value by
+$49h^2\|e\|^2\sum_{i\ge m}\tau^i$ in general.
+\end{proof}
+
+\begin{proposition}\label{max}
+For $\eta>0$ and $x\in X$, the maximum
+\[
+ W(x)=\max_{u\in B}\big[u(x)-(\eta/2)F(u)\big]
+\]
+is attained at exactly one point of $S$. There may be other maximizers in $B$.
+\end{proposition}
+\begin{proof}
+Convexity and norm continuity on the closed convex set $B$ make the
+sublevel sets of $F$ weakly closed, by separation. Since $B$ is weakly
+compact, a maximizer exists. If it is interior, use Lemma~\ref{extend}.
+Maximality gives $h e(x)\le(\eta/2)(F(u+he)-F(u))$ for both signs of
+small $h$, hence $e(x)=0$. The sphere endpoint is therefore also a
+maximizer. Two distinct sphere maximizers would give a strictly larger
+value at their midpoint by Lemma~\ref{strict}.
+\end{proof}
+
+\newpage
+\section{Chebyshev sets and the classification}\label{geom}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $W$ from Proposition~\ref{max}. As a supremum of affine functions
+of slope at most one, $W$ is convex and $1$-Lipschitz. We have
+\[
+             W(0)=0,\qquad \|x\|-\eta\le W(x)\le\|x\|.
+\]
+Set $U=\{x:W(x)<1\}$ and $A=X\setminus U$. This gives the required
+open convex set and ball inclusions. Fix $x\in U$. Write $d=1-W(x)$
+and let $u$ be the unique maximizer on $S$. Reflexivity and strict
+convexity of $X$ give exactly one $b\in X$ with $\|b\|=u(b)=1$.
+Evaluation at $u$ and the Lipschitz bound give
+\[
+                  W(x+d b)=W(x)+d=1.
+\]
+Every $y\in A$ has $\|y-x\|\ge d$. If equality holds, take the sphere
+maximizer $v$ at $y$. Then
+\[
+ d\le W(y)-W(x)\le v(y-x)\le\|y-x\|=d .
+\]
+Equality forces $v$ to maximize at $x$, so $v=u$ and $y=x+d b$.
+Points of $A$ are their own unique nearest points.
+
+For $R\ge 1+\eta$, the set $A_R=A\cap R B_X$ contains the entire sphere
+of radius $R$ and omits zero. For $x\in U$, its nearest point in $A$
+has $W=1$ and hence norm at most $1+\eta$. For $\|x\|>R$, the radial
+point $R x/\|x\|$ is nearest even in the full ball $R B_X$, uniquely
+by strict convexity. This proves the claim for $A_R$ as well. Both sets
+are nonconvex since they contain antipodal points but omit their midpoint.
+\end{proof}
+
+\subsection*{The two directions are different}
+To prove Theorem~\ref{class} we recall the elementary reductions, including
+the incomplete case. Suppose first that every nonempty closed convex set
+is Chebyshev. A nontrivial segment in the unit sphere would have multiple
+nearest points to zero, so the norm is strictly convex.
+
+If $X$ were incomplete, take a unit vector $z$ in its completion outside
+$X$ and a norm-one functional $f$ there with $f(z)=1$. Approximate
+$(1+1/n)z$ within $1/(2n)$ by $x_n\in X$. Then $x_n\to z$ and $f(x_n)>1$.
+The closed convex hull in $X$ of the $x_n$ has distance one from zero.
+No element in it can satisfy $f(x)=1$. Indeed, in convex combinations
+tending to such an $x$, the total coefficient of every fixed initial
+segment tends to zero, since each of its finitely many $f(x_n)-1$ is
+positive. The combinations would converge to $z$. Thus the distance
+cannot be attained. The same argument works using bounded closed convex
+sets alone.

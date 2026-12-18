@@ -1,0 +1,58 @@
+\section{Failure of compactness at the origin}
+The construction also gives direct witnesses for the two related
+properties in Singer's Problem~7 \cite{Sg}. A set is \emph{approximatively
+compact} if every minimizing sequence for every point has a norm convergent
+subsequence.
+
+\begin{corollary}
+In every space covered by Theorem~\ref{main}, both $A$ and $A_R$ fail to
+be weakly closed and fail to be approximatively compact. In each case zero
+has a unique nearest point at distance one and a minimizing sequence with
+no norm convergent subsequence.
+\end{corollary}
+\begin{proof}
+A normalized basic sequence in a reflexive space is weakly null. Indeed,
+its closed span is weakly closed, and each coordinate of any weak cluster
+point of its tails is zero. Weak compactness then gives convergence.
+Applying the basic sequence construction of Section~\ref{dir} in $X$ and
+multiplying by $R$ gives a sequence in both sets converging weakly to zero.
+
+For the second assertion take $s_n=2^{-n}$ and
+$u_n=e_2(s_n)/\|e_2(s_n)\|$. These unit functionals tend weakly to
+zero, since they vanish eventually on each $x\in\mathcal D$ by \eqref{off}
+and $X$ is reflexive. In \eqref{Rdef} for $r_1(u_n)$, terms with
+$\delta_x\ge s_n$ vanish, and all others are at most $s_n/2$. Thus
+$r_i(u_n)\le s_n/2$ for all $i\ge1$. We have $Q(u_n)=0$ and
+$L_1(1,u_n)=0$. For $i\ge2$, $L_i(0,u_n)\to0$ by dominated convergence,
+so $L_i(r_{i-1}(u_n),u_n)\to0$ by the Lipschitz bound. Uniform summability
+in \eqref{F} now gives $F(u_n)\to0$.
+
+Take unit vectors $b_n$ with $u_n(b_n)=1$. The vectors
+$y_n=(1+(\eta/2)F(u_n))b_n$ have $W(y_n)\ge1$ by evaluation at $u_n$,
+and $\|y_n\|\le1+\eta\le R$. Their norms tend to one, the distance at
+zero since $W(0)=0$. No subsequence can converge in norm, since
+$u_n(y_n)\to1$ whereas $u_n(y)\to0$ at every fixed $y\in X$.
+\end{proof}
+
+\begingroup
+\fontsize{10.65}{12.7}\selectfont
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{BS} I. Bardamov and Y. Skvortsov.
+\href{https://arxiv.org/abs/2612.13653}{Nonconvex Chebyshev sets in real Hilbert spaces}.
+arXiv:2612.13653v1 (2026), especially Sections 2 and 4.
+\bibitem{FM} J. Fletcher and W. B. Moors.
+\href{https://doi.org/10.1017/S1446788714000561}{Chebyshev sets}.
+J. Aust. Math. Soc. 98 (2015), 161--231.
+\bibitem{J} R. C. James.
+\href{https://doi.org/10.1007/BF02759950}{Weak compactness and reflexivity}.
+Israel J. Math. 2 (1964), 101--119.
+\bibitem{K} V. Klee. Convexity of Chebyshev sets. Math. Ann. 142 (1961), 292--304.
+\bibitem{Sg} I. Singer.
+\href{https://www.numdam.org/article/SC_1966-1967__6_2_A2_0.pdf}{Some open problems on best approximation in normed linear spaces}.
+S\'eminaire Choquet 6, no. 2 (1966--1967), Exp. 12, 1--8.
+\bibitem{T} S. Troyanski.
+\href{https://doi.org/10.4064/sm-37-2-173-180}{On locally uniformly convex and differentiable norms in certain non-separable Banach spaces}.
+Studia Math. 37 (1971), 173--180.
+\end{thebibliography}
+\endgroup

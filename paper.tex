@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm]{geometry}
+\definecolor{ink}{HTML}{172E45}
+\definecolor{accent}{HTML}{00675E}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={When are the Chebyshev sets precisely the nonempty closed convex sets?},pdfauthor={Letian Cheng}}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{12pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{10pt}{6pt}{\sffamily\bfseries\color{accent}\Large}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{7pt}{3pt}{\sffamily\bfseries\color{accent}\large}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\color{ink}
+\fontsize{12.15}{16.2}\selectfont
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont
+When are the Chebyshev sets precisely the\\nonempty closed convex sets?\par}
+{\sffamily Letian Cheng\qquad\textcolor{accent}{18 December 2026}\par}
+\smallskip
+
+A set is \emph{Chebyshev} if every point of the ambient space has exactly
+one nearest point in it. All spaces below are real, and all distances use
+the given norm. We write $B_X$ for the closed unit ball and $B_X^\circ$
+for its interior. Our main construction gives the following result.
+
+\begin{theorem}\label{main}
+Let $X$ be an infinite-dimensional reflexive strictly convex Banach space.
+For each $\eta>0$ there is an open convex set $U$ with
+\[
+           B_X^\circ\subseteq U\subseteq (1+\eta)B_X^\circ
+\]
+such that $X\setminus U$ is Chebyshev. For every $R\ge1+\eta$,
+$R B_X\setminus U$ is a bounded nonconvex Chebyshev set.
+\end{theorem}
+
+\begin{theorem}\label{class}
+For a real normed space $X$, the Chebyshev sets in $X$ are precisely
+the nonempty closed convex sets if and only if $X$ is finite dimensional,
+strictly convex and smooth.
+\end{theorem}
+
+Here strict convexity excludes nontrivial segments in the unit sphere,
+and smoothness means uniqueness of a norming functional at each nonzero
+point. In particular, Theorem~\ref{main} applies to every infinite-dimensional
+real $L^p$ or $\ell^p$ space for $1<p<\infty$. Neither separability nor
+a basis of the ambient space is assumed.
+
+\subsection*{Relation to the convexity problem}
+The finite-dimensional implication is classical \cite{K,FM}.
+Singer \cite[Problem 7]{Sg} asks which spaces have only convex Chebyshev
+sets. Theorem~\ref{class} answers the two-way question in full and settles
+the one-way question throughout the reflexive strictly convex class.
+The one-way classification for arbitrary Banach spaces is a separate problem.
+
+Bardamov and Skvortsov \cite{BS} constructed examples in real Hilbert
+spaces. We use their ideas of selecting a sphere maximizer and taking
+the first successful test. Our construction works in the dual ball.
+It uses a basic sequence, directions determined by local linear identities,
+and a smaller ball translated along a ray. A midpoint estimate controls
+the dependence of each test on earlier ones. We give the argument in full.
+
+The key point is that the penalty may be constant on many segments in
+the dual ball. It has a strict midpoint inequality for distinct sphere
+points. At any interior maximum of a linear functional minus the penalty,
+one of the constant segments leads to the sphere without changing the
+maximum.
+
+\newpage\input{coordinates}
+\newpage\input{tubes}
+\newpage\input{penalty}
+\newpage\input{finish}
+\input{classification}
+\newpage\input{consequences}
+\end{document}

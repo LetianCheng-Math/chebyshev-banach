@@ -1,0 +1,45 @@
+\newpage
+\subsection*{Excluding infinite dimensions}
+We have shown that $X$ is a Banach space. For each norm-one $f\in X^*$,
+the hyperplane $\{f=1\}$ has distance one from zero by definition of
+the norm of $f$. A nearest point implies norm attainment. Thus James's
+theorem \cite{J} gives reflexivity. Conversely, in a reflexive strictly
+convex space every nonempty closed convex set has a nearest point to
+each $x$ by weak compactness after restriction to a sufficiently large
+closed ball. Strict convexity gives uniqueness.
+
+If in addition every Chebyshev set is convex, Theorem~\ref{main} now rules
+out infinite dimension. To see the necessity of smoothness, suppose
+$f,g\in S_{X^*}$ are distinct and both take value one on a unit vector $b$.
+Then
+\[
+                A=\{x:f(x)\ge0\}\cup\{x:g(x)\ge0\}
+\]
+is nonconvex since $(f,g)$ maps onto $\mathbb R^2$. For a point $x$ outside
+$A$, the respective nearest points of the two half-spaces are
+$x-f(x)b$ and $x-g(x)b$, uniquely by strict convexity. If the two distances
+are equal the two points coincide, so $A$ is Chebyshev.
+
+\subsection*{The finite-dimensional implication}
+For completeness, consider any Chebyshev set $A$ in a finite-dimensional
+smooth space. It is closed and its projection $P$ is continuous. Indeed,
+if $x_n\to x$ then $(P x_n)$ is bounded and every subsequential limit is
+a nearest point to $x$, hence equals $P x$. For $x\notin A$ and any $r>0$,
+the continuous map
+\[
+             y\longmapsto x+r\frac{x-Py}{\|x-Py\|}
+\]
+takes the closed ball of center $x$ and radius $r$ into itself. At a Brouwer
+fixed point $y$, the point $x$ lies between $Py$ and $y$. The triangle
+inequality gives $Px=Py$, since any point strictly closer to $x$ would
+be strictly closer to $y$ as well. Consequently, for $p=Px$ and
+$b=(x-p)/\|x-p\|$, the projection of $p+t b$ is $p$ for all
+$t>\|x-p\|$.
+
+For $a\in A$ this gives $\|b+(p-a)/t\|\ge1$. Taking the one-sided
+derivative at $b$ gives $f(p-a)\ge0$ for the unique norming functional
+$f$ of $b$. To see this directly, take norming functionals at
+$b+(p-a)/t$. Their values on $p-a$ are nonnegative and they converge
+to $f$ by compactness and uniqueness. So $f(x)>f(p)\ge f(a)$ for all
+$a\in A$. Separating every exterior point in this way proves convexity,
+and completes the proof of Theorem~\ref{class}.\hfill$\square$

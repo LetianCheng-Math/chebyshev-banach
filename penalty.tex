@@ -1,0 +1,97 @@
+\section{A convex penalty on the dual ball}\label{pen}
+Define continuous functions on $B$ by
+\[
+ r_0(u)=1,\qquad r_j(u)=R_j(r_{j-1}(u),u),\qquad
+ 1\ge r_1(u)\ge r_2(u)\ge\cdots\ge0 .
+\]
+Let $\pi:E\to E/Y$ be the quotient map. Choose a strictly convex equivalent
+norm $|\cdot|$ on $E/Y$ dominated by the quotient norm. This is possible
+by Troyanski's renorming theorem \cite{T}, since the quotient is reflexive.
+We only use this norm in the auxiliary function $Q(u)=|\pi u|^2$.
+If $X$ is smooth, the ordinary quotient norm works. Indeed, $E$ is then
+strictly convex by norm attainment, and two distinct unit cosets have
+norm-one representatives by reflexivity, whose midpoint has norm less than
+one. For a zero quotient take $Q=0$.
+
+Set $\tau=10^{-4}$. Suppressing the argument $u$ of each $r_i$, define
+\begin{equation}\label{F}
+ F(u)=Q(u)+\sum_{j\ge1}\tau^j
+ \left[12\big(r_j+r_j^2+L_j(r_{j-1},u)\big)+r_j^2 N_j(u)\right].
+\end{equation}
+This series converges uniformly, so $F$ is norm continuous. We have
+$F(0)=0$ and $0\le F\le 1+37\tau/(1-\tau)<2$.
+
+\subsection*{A joint convexity estimate}
+For each function $H$ below, $H(q,u)+Cq^2$ is jointly convex on $[0,1]\times B$
+and $H$ is $D$-Lipschitz in $q$ uniformly in $u$, with the indicated constants.
+\[
+\begin{array}{c|cc}
+ H(q,u)& C&D\\ \hline
+ R_j(q,u),\ L_j(q,u),\ q^2N_j(u)&4&2\\
+ R_j(q,u)^2&8&4
+\end{array}
+\]
+To prove the first line, consider $\psi(q)^2 a(u)^2$, with $a$ affine and
+$|a|\le1$, or $\psi(q)^2 a(u)_+^2$ with $0\le a_+\le1$.
+Here $\psi$ and its first two derivatives are bounded in absolute value
+by one. On a line, where the square is active, the second derivative is
+\[
+ 2(\psi\dot a+2\psi' a\dot q)^2+
+ (2\psi\psi''-6(\psi')^2)a^2\dot q^2\ \ge\ -8\dot q^2.
+\]
+The first derivative is continuous across a switch at $a=0$.
+This proves the bound with $C=4$, and differentiation in $q$ gives $D=2$.
+These bounds pass to suprema and weighted averages, including the sums
+defining $L_j$ and $q^2N_j$, with multiplier $\psi(q)=q$ for the latter.
+For the second line use $R_j^2=\sup_{0\le t\le1}(2t R_j-t^2)$.
+
+\newpage
+\subsection*{Controlling the recursive substitutions}
+Fix $u,v\in B$ and let $w=(u+v)/2$. Write
+$\Delta g=(g(u)+g(v))/2-g(w)$ and $A_j=|\Delta r_j|+|\Delta(r_j^2)|$.
+In particular $A_0=0$. For a function from the table and any $r:B\to[0,1]$,
+\begin{equation}\label{gap}
+ \Delta\big(H(r(\cdot),\cdot)\big)
+ \ge -C|\Delta(r^2)|-(2C+D)|\Delta r|.
+\end{equation}
+In fact, put $b=(r(u)+r(v))/2$. At $(b,w)$, joint convexity gives the
+lower bound $-C((r(u)^2+r(v)^2)/2-b^2)$ for the average of the endpoint
+values of $H$ minus $H(b,w)$. Replacing $b$ by $r(w)$ in $H$ costs at most
+$D|\Delta r|$, and $|b^2-r(w)^2|\le2|\Delta r|$.
+
+By \eqref{gap}, $\Delta r_j\ge-10A_{j-1}$ and
+$\Delta(r_j^2)\ge-20A_{j-1}$. Thus
+$\Delta(r_j+r_j^2)\ge A_j-60A_{j-1}$, by subtracting twice the negative
+parts. The two remaining gaps for $L_j(r_{j-1},\cdot)$ and $r_j^2N_j$ are
+at least $-10A_{j-1}$ and $-10A_j$ respectively. Summing gives
+\begin{equation}\label{positive}
+ \Delta F\ge \Delta Q+\sum_{j\ge1}\tau^j(2 A_j-840 A_{j-1})
+       =\Delta Q+(2-840\tau)\sum_{j\ge1}\tau^j A_j\ge0 .
+\end{equation}
+Consequently $F$ is convex by continuity.
+
+\begin{lemma}\label{strict}
+For distinct $u,v\in S$ we have $\Delta F>0$.
+\end{lemma}
+\begin{proof}
+Suppose $\Delta F=0$. By \eqref{positive} and strict convexity of the
+squared norm on the quotient, $d=u-v\in Y$ and every $A_j$ vanishes.
+The identity
+\[
+  \tfrac14(r_j(u)-r_j(v))^2
+     =\tfrac12(r_j(u)^2+r_j(v)^2)
+               -\left(\tfrac12(r_j(u)+r_j(v))\right)^2
+\]
+now has right-hand side $r_j(w)^2-r_j(w)^2=0$, so
+$r_j(u)=r_j(v)=r_j(w)=:p_j$. With the parameters fixed, the remaining
+gaps in \eqref{F} are nonnegative quadratic gaps, so for every $j$,
+\[
+              L_j(p_{j-1},d)=0,\qquad p_j^2 N_j(d)=0 .
+\]
+If all $p_j$ are positive, all coordinates of $d$ vanish and $d=0$.
+Otherwise let $m$ be the first zero. Earlier blocks vanish by $N_j$,
+later ones by Lemma~\ref{kernel} at zero. The same lemma at $q=p_{m-1}>0$
+gives $d=\lambda e_m(q)$, since coordinates determine vectors in $Y$.
+Both $u$ and $v$ belong to $K_m(q)$ by Lemma~\ref{retest}.
+Property \eqref{one} gives $u=v$ when $u,v\in S$.
+\end{proof}

@@ -1,0 +1,105 @@
+\section{Directions and linear tests}\label{dir}
+Write $E=X^*$, $B=B_E$ and $S=S_E$ for the dual, its closed unit ball and its sphere.
+In this section we only need that $X$ is infinite dimensional and reflexive.
+We construct a closed separable subspace $Y\subset E$, families of nonzero
+directions $e_j(q)\in Y$ for $j\ge1$, $0<q\le1$, and quadratic forms on $B$.
+The parameter $q$ will be chosen recursively. Only the coordinates of block $j$
+can change when a multiple of $e_j(q)$ is added.
+
+\subsection*{A basic sequence}
+Choose a normalized basic sequence $(f_i)_{i\ge1}$ in $E$ and take $Y$ to be
+its closed linear span. Here is a construction with the bounds we need.
+After choosing the first $n$ vectors, take a finite set of norm-one
+functionals on $E$ whose maximum absolute value on their span is at least
+half the norm, by compactness of its unit sphere. Take the next unit vector
+in the common kernel of all the functionals chosen so far. Then
+\[
+ \left\|\sum_{i=1}^n a_i f_i\right\|
+ \le 2\left\|\sum_{i=1}^m a_i f_i\right\|\qquad(m\ge n).
+\]
+Thus the partial sum maps extend to $Y$ with norm at most two and converge
+pointwise to the identity by density. The coordinate functionals have norm
+at most four. Extend them to $E$ by Hahn--Banach and represent them by
+$x_i\in X$ using reflexivity. In particular $f_i(x_l)=\delta_{il}$.
+
+Group the indices by a bijection with the triples
+\[
+ (j,n,k),\qquad j,n\ge1,\qquad 2\le k\le 2^n .
+\]
+Call $(n,k)$ a coordinate $\alpha$ and use $x_{j,\alpha},f_{j,\alpha}$ in
+this indexing. The linear space
+\[
+ \mathcal D= Y_\perp+\operatorname{span}\{x_i:i\ge1\}\subset X
+\]
+is dense. Indeed, a functional killing $\mathcal D$ belongs to $Y$ by
+reflexivity and separation, and all of its coordinates vanish.
+
+\subsection*{The directions}
+Define, for $0\le q\le1$,
+\[
+ H_{n,k}(q)=(1-|2^n q-k|)_+,\qquad c_n=2^{-n/2},\qquad
+ e_j(q)=\sum_{n\ge1} c_n\sum_{k=2}^{2^n} H_{n,k}(q) f_{j,n,k}.
+\]
+At most two hats are nonzero at any level, with sum at most one.
+The series therefore converges uniformly in norm. We have $e_j(0)=0$,
+and for $q>0$ some sufficiently fine hat is positive, so $e_j(q)\ne0$.
+Since each individual hat vanishes in a neighborhood of zero, for every
+$x\in\mathcal D$ we may fix $\delta_x\in(0,1]$ such that
+\begin{equation}\label{off}
+ e_j(s)(x)=0\qquad(0\le s\le\delta_x,\ j\ge1).
+\end{equation}
+Omitting the hat centered at $2^{-n}$ at every level ensures this property.
+
+\newpage
+\subsection*{Recovering a direction from local identities}
+An interval below is relatively open in $[0,1]$ and obtained by intersecting
+with an open interval of rational endpoints in $\mathbb R$. For each such
+nonempty interval $I$ choose a nonnegative $C^2$ function $\psi_I$ positive
+exactly on $I$, with $\|\psi_I^{(a)}\|_\infty\le1$ for $a=0,1,2$.
+A rescaled product $(q-l)_+^3(r-q)_+^3$ works for endpoints $l,r$.
+In block $j$, enumerate all paired choices $(I,b)$ where $b$ is a nonzero
+finitely supported rational family satisfying
+\[
+                 \sum_{n,k} b_{n,k} H_{n,k}=0\quad\text{on }I.
+\]
+For each choice take the unit vector $z_{j,l}$ in the direction of
+$\sum b_{n,k}x_{j,n,k}/c_n$, which is nonzero by biorthogonality.
+Using the corresponding intervals $I_l$, put
+\[
+ L_j(q,u)=\sum_{l\ge1}2^{-l}\psi_{I_l}(q)^2u(z_{j,l})^2,\qquad
+ N_j(u)=\sum_{a\ge1}2^{-a}\big(u(x_{j,\alpha_a})/4\big)^2,
+\]
+where $(\alpha_a)$ lists all coordinates once. Both forms are between zero
+and one on $B$. We use the same formulas on $E$ when evaluating differences.
+
+\begin{lemma}\label{kernel}
+For $d\in E$ we have $L_j(q,d)=0$ precisely when the block of coordinates
+$(d(x_{j,n,k}))_{n,k}$ is a scalar multiple of $(c_n H_{n,k}(q))_{n,k}$.
+For $q=0$ this requires all the coordinates in the block to vanish.
+\end{lemma}
+\begin{proof}
+One implication follows by substitution. For the other, set
+$D_{n,k}=d(x_{j,n,k})/c_n$. The hypothesis says that assigning $H_{n,k}$
+the value $D_{n,k}$ respects every rational linear relation valid in some
+relative neighborhood of $q$. Thus it gives a rational-linear functional
+on the rational span of the germs of the hats at $q$. Two functions have
+the same germ if they agree near $q$. For $q=0$ all the germs are zero.
+
+If $0<q<1$ is not dyadic, at fine levels the two adjacent hats give the
+germs of $1$ and $t$ by rational combinations, where $t$ denotes the
+variable. Every hat is locally affine with rational coefficients.
+Write $A,B'$ for the assigned values of $1,t$. For $k=\lfloor2^n q\rfloor$
+at all sufficiently fine levels the hat centered at $(k+1)2^{-n}$ has
+germ $2^n t-k$. Thus
+\[
+ |B'-2^{-n} k A|=2^{-n}|D_{n,k+1}|\le 4\|d\|2^{-n/2}.
+\]
+Taking limits gives $B'=qA$, as required.
+
+At a positive dyadic $q$ the germs are spanned over the rationals by $1$,
+$(q-t)_+$ and $(t-q)_+$, omitting the last germ at $1$. Indeed the fine
+neighboring hats yield $2^n$ times the respective one-sided germs, and
+the local partition of unity gives $1$. The bound
+$|D_{n,k}|\le4\|d\|2^{n/2}$ forces each one-sided germ to have value zero.
+Hence the functional is again a multiple of evaluation at $q$.
+\end{proof}

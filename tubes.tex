@@ -1,0 +1,51 @@
+\section{A ray test that leaves earlier values unchanged}\label{raysec}
+For $j\ge1$, let $\rho_j=1-2^{-j}$. For $q>0$ we want the zero set of
+a test on $B$ to be
+\[
+ K_j(q)=B\cap\big(\rho_j B+[0,\infty)e_j(q)\big).
+\]
+It contains $\rho_j B$, and moving from any of its points in the positive
+direction $e_j(q)$ stays in $K_j(q)$ until one leaves $B$. Moreover,
+\begin{equation}\label{one}
+ \text{each line parallel to $e_j(q)$ meets $K_j(q)\cap S$
+ in at most one point.}
+\end{equation}
+Indeed, if $a=w+t e_j(q)$ lies on $S$ with $\|w\|\le\rho_j$, then $t>0$.
+If $a+s e_j(q)\in B$ for some $s>0$, then $a$ is strictly between $w$ and
+that point, which gives $\|a\|<1$.
+
+Take all pairs $(I,x)$ with $I$ as in Section~\ref{dir}, $\inf I>0$,
+$x\in\mathcal D$, $\|x\|=1$ and $e_j(s)(x)<0$ for $s\in I$. Multiply
+$\psi_I$ by a positive factor at most one to obtain $\psi_{I,x}$ with
+\[
+             \|\psi_{I,x}\|_\infty^2\le\min\{\inf I,\delta_x/2\}.
+\]
+Define, including zero in the supremum,
+\begin{equation}\label{Rdef}
+ R_j(q,u)=\sup_{(I,x)}\psi_{I,x}(q)^2\,(u(x)-\rho_j)_+^2
+ \qquad(0\le q\le1,\ u\in B).
+\end{equation}
+Uniform bounds on the first derivatives give joint continuity even for
+an uncountable family. Clearly $0\le R_j(q,u)\le q$.
+
+\begin{lemma}\label{retest}
+For $q>0$, $R_j(q,u)=0$ exactly on $K_j(q)$. At any zero,
+$R_j(q,v)\le\|v-u\|^2$ for all $v\in B$.
+If $p=R_j(q,u)>0$, $0<s\le p$ and $v=u+h e_m(s)\in B$ for any $m$
+and any real $h$, then $R_j(q,v)=p$.
+\end{lemma}
+\begin{proof}
+All active terms vanish on $K_j(q)$. The sum $\rho_j B+[0,\infty)e_j(q)$
+is closed since along a converging sequence in the sum the ray parameters
+are bounded and admit a convergent subsequence. If $u$ is outside the
+sum, strict separation and reflexivity give a unit $x\in X$ with
+$u(x)>\rho_j$ and $e_j(q)(x)\le0$. Perturb and normalize to make the
+second inequality strict, then approximate by a unit vector of $\mathcal D$.
+Both strict inequalities persist. Norm continuity of $e_j$ gives an
+admissible $I$ containing $q$, hence a positive term. At a zero each active
+term at $v$ is bounded by $\|v-u\|^2$.
+
+For the last assertion the terms with $\delta_x\ge s$ are unchanged by
+\eqref{off}. All other terms are bounded by $s/2$ on the entire ball.
+Since $s/2<p$, the unchanged terms have supremum $p$ at both points.
+\end{proof}
